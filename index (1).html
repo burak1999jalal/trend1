@@ -1,0 +1,425 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TREND | الفنان</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: #0a0a1a;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(138, 43, 226, 0.25) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(255, 20, 147, 0.2) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(0, 191, 255, 0.15) 0%, transparent 60%);
+    color: #fff;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 15px 0;
+    position: relative;
+  }
+
+  body::before,
+  body::after {
+    content: '';
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: white;
+    box-shadow:
+      10vw 20vh 0 #fff, 25vw 60vh 0 #ff69b4, 40vw 10vh 0 #fff,
+      55vw 70vh 0 #00bfff, 70vw 30vh 0 #fff, 85vw 80vh 0 #da70d6,
+      15vw 90vh 0 #fff, 45vw 40vh 0 #fff, 75vw 15vh 0 #ff69b4,
+      90vw 50vh 0 #fff, 30vw 75vh 0 #00bfff, 60vw 85vh 0 #fff;
+    animation: twinkle 4s infinite alternate;
+    z-index: -1;
+  }
+
+  body::after {
+    animation-delay: 2s;
+    box-shadow:
+      5vw 50vh 0 #fff, 20vw 30vh 0 #ff69b4, 35vw 85vh 0 #fff,
+      50vw 15vh 0 #00bfff, 65vw 55vh 0 #fff, 80vw 25vh 0 #da70d6,
+      95vw 70vh 0 #fff, 12vw 45vh 0 #fff, 38vw 55vh 0 #ff69b4,
+      52vw 90vh 0 #fff, 68vw 10vh 0 #00bfff, 82vw 60vh 0 #fff;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.3; }
+    100% { opacity: 1; }
+  }
+
+  .container {
+    max-width: 900px;
+    width: 100%;
+    animation: fadeInUp 1s ease;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-card {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 30px;
+    padding: 50px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+      rgba(138, 43, 226, 0.15) 0%,
+      transparent 40%,
+      transparent 60%,
+      rgba(255, 20, 147, 0.15) 100%);
+    pointer-events: none;
+  }
+
+  .avatar {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8a2be2, #ff1493, #00bfff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    color: #fff;
+    position: relative;
+    box-shadow: 0 0 60px rgba(138, 43, 226, 0.6);
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  .avatar i {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 40px rgba(138, 43, 226, 0.5); }
+    50% { box-shadow: 0 0 80px rgba(255, 20, 147, 0.7); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-8px) rotate(5deg); }
+  }
+
+  .hero-name {
+    font-family: 'Amiri', serif;
+    font-size: clamp(38px, 8vw, 70px);
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff 0%, #ffd700 50%, #ff69b4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+    letter-spacing: 4px;
+    direction: ltr;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 8px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  .hero-tagline {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 15px;
+    font-weight: 400;
+  }
+
+  .divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, #8a2be2, #ff1493, #00bfff);
+    margin: 25px auto;
+    border-radius: 2px;
+  }
+
+  .contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+
+  .contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(15px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    opacity: 0;
+    transition: opacity 0.4s;
+    z-index: 0;
+  }
+
+  .contact-btn > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-btn:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: transparent;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  }
+
+  .contact-btn:hover::before {
+    opacity: 1;
+  }
+
+  .contact-btn:active {
+    transform: translateY(-2px) scale(0.99);
+  }
+
+  .contact-icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    transition: transform 0.4s;
+  }
+
+  .contact-btn:hover .contact-icon {
+    transform: rotate(360deg) scale(1.1);
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .contact-info {
+    flex: 1;
+    text-align: right;
+  }
+
+  .contact-label {
+    font-size: 13px;
+    opacity: 0.75;
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+
+  .contact-value {
+    font-size: 15px;
+    font-weight: 600;
+    direction: ltr;
+    text-align: right;
+    word-break: break-word;
+  }
+
+  /* ألوان مخصصة لكل زر */
+  .btn-whatsapp { --c1: #25D366; --c2: #128C7E; }
+  .btn-instagram { --c1: #833AB4; --c2: #E1306C; }
+  .btn-tiktok { --c1: #25F4EE; --c2: #FE2C55; }
+  .btn-email { --c1: #FF5722; --c2: #D32F2F; }
+
+  .extra-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    margin-bottom: 30px;
+  }
+
+  .extra-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #ffd700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .extra-card p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  footer {
+    width: 100%;
+    max-width: 900px;
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 10px;
+  }
+
+  footer .copyright {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 8px;
+  }
+
+  footer .copyright span {
+    color: #ffd700;
+    font-weight: 700;
+    font-family: 'Amiri', serif;
+    font-size: 16px;
+  }
+
+  footer .heart {
+    color: #ff1493;
+    animation: beat 1.2s infinite;
+    display: inline-block;
+    margin: 0 4px;
+  }
+
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+  }
+
+  footer .year {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 2px;
+  }
+
+  @media (max-width: 600px) {
+    .hero-card { padding: 35px 20px; }
+    .avatar { width: 110px; height: 110px; font-size: 45px; }
+    .contact-btn { padding: 16px 18px; }
+    .contact-icon { width: 48px; height: 48px; font-size: 20px; }
+    .contact-value { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- البطاقة الرئيسية -->
+    <div class="hero-card">
+      <div class="avatar">
+        <i class="fas fa-palette"></i>
+      </div>
+      <div class="hero-subtitle">الفنان</div>
+      <h1 class="hero-name">TREND</h1>
+      <div class="divider"></div>
+      <p class="hero-tagline">✨ حيث يلتقي الفن بالإبداع ✨</p>
+    </div>
+
+    <!-- أزرار التواصل -->
+    <div class="contacts-grid">
+
+      <!-- واتساب -->
+      <a href="https://wa.me/9647702170755" target="_blank" rel="noopener" class="contact-btn btn-whatsapp">
+        <div class="contact-icon">
+          <i class="fab fa-whatsapp"></i>
+        </div>
+        <div class="contact-info">
+          <div class="contact-label">واتساب</div>
+          <div class="contact-value">07702170755</div>
+        </div>
+      </a>
+
+      <!-- إنستغرام -->
+      <a href="https://instagram.com/mmssz" target="_blank" rel="noopener" class="contact-btn btn-instagram">
+        <div class="contact-icon">
+          <i class="fab fa-instagram"></i>
+        </div>
+        <div class="contact-info">
+          <div class="contact-label">إنستغرام</div>
+          <div class="contact-value">@mmssz</div>
+        </div>
+      </a>
+
+      <!-- تيك توك -->
+      <a href="https://www.tiktok.com/@6pdp" target="_blank" rel="noopener" class="contact-btn btn-tiktok">
+        <div class="contact-icon">
+          <i class="fab fa-tiktok"></i>
+        </div>
+        <div class="contact-info">
+          <div class="contact-label">تيك توك</div>
+          <div class="contact-value">@6pdp</div>
+        </div>
+      </a>
+
+      <!-- البريد الإلكتروني -->
+      <a href="mailto:salarjalal207@gmail.com" class="contact-btn btn-email">
+        <div class="contact-icon">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <div class="contact-info">
+          <div class="contact-label">البريد الإلكتروني</div>
+          <div class="contact-value">salarjalal207@gmail.com</div>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- بطاقة إضافية -->
+    <div class="extra-card">
+      <h3><i class="fas fa-handshake"></i> للتواصل والتعاون</h3>
+      <p>للاستفسارات الفنية، المعارض، الأعمال الخاصة، أو التعاون المشترك -- يُرجى التواصل عبر أي من الوسائل أعلاه.</p>
+    </div>
+
+  </div>
+
+  <!-- الفوتر -->
+  <footer>
+    <div class="copyright">
+      جميع الحقوق محفوظة © <span>سالار جلال محمد</span>
+    </div>
+    <div class="copyright">
+      صُنع بـ <span class="heart"><i class="fas fa-heart"></i></span> شغف بالفن
+    </div>
+    <div class="year">TREND -- ARTIST</div>
+  </footer>
+
+</body>
+</html>
